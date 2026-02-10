@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Upload Data</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-cloud-upload"></i> Upload CSV File
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    <i class="bi bi-exclamation-triangle"></i> {{ error }}
+                </div>
+                {% endif %}
+                
+                {% if success %}
+                <div class="alert alert-success" role="alert">
+                    <i class="bi bi-check-circle"></i> {{ success }}
+                </div>
+                {% endif %}
+                
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">CSV File <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".csv" required>
+                        <div class="form-text">Upload a CSV file containing text data for sentiment analysis</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="batch_size" class="form-label">Batch Size</label>
+                                <input type="number" class="form-control" id="batch_size" name="batch_size" 
+                                       value="20" min="1" max="100">
+                                <div class="form-text">Number of items to process in each batch</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="max_items" class="form-label">Max Items</label>
+                                <input type="number" class="form-control" id="max_items" name="max_items" 
+                                       value="1000" min="1">
+                                <div class="form-text">Maximum number of items to process (0 for all)</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-cloud-upload"></i> Upload and Process
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i> CSV Format Guidelines
+                </h5>
+            </div>
+            <div class="card-body">
+                <p>The system expects CSV files with text data for sentiment analysis. The system will attempt to identify the column containing text data with the following priority:</p>
+                
+                <ol>
+                    <li>Columns named: "text", "content", "review", or "comment"</li>
+                    <li>If no matching column names are found, the first column will be used</li>
+                </ol>
+                
+                <p>Example CSV format:</p>
+                <pre><code>text
+"I love this product! It's amazing."
+"This was a terrible experience."
+"The service was okay, nothing special."</code></pre>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-lightbulb"></i> 
+                    <strong>Tip:</strong> For large datasets, consider breaking them into smaller files and uploading them separately.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Quick Demo</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-lightning"></i> Test Sentiment Analysis
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    <i class="bi bi-exclamation-triangle"></i> {{ error }}
+                </div>
+                {% endif %}
+                
+                {% if success %}
+                <div class="alert alert-success" role="alert">
+                    <i class="bi bi-check-circle"></i> {{ success }}
+                    <p class="mt-2 mb-0">Check the <a href="{{ url_for('index') }}">Dashboard</a> to see the results.</p>
+                </div>
+                {% endif %}
+                
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="text" class="form-label">Text for Analysis <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="text" name="text" rows="4" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-lightning"></i> Analyze Sentiment
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-chat-quote"></i> Sample Texts
+                </h5>
+            </div>
+            <div class="card-body">
+                <p>Here are some sample texts you can use to test the sentiment analysis:</p>
+                
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-success btn-sm sample-text">
+                        I absolutely love this product! It exceeded all my expectations and the customer service was amazing.
+                    </button>
+                    
+                    <button class="btn btn-outline-danger btn-sm sample-text">
+                        This is the worst experience I've ever had. The quality is terrible and I want a refund immediately.
+                    </button>
+                    
+                    <button class="btn btn-outline-primary btn-sm sample-text">
+                        The service was okay. Some aspects were good, others could use improvement. I might recommend it with reservations.
+                    </button>
+                    
+                    <button class="btn btn-outline-secondary btn-sm sample-text">
+                        The new update has both positive and negative aspects. While the interface is cleaner, some features I relied on are now harder to find.
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i> About Sentiment Analysis
+                </h5>
+            </div>
+            <div class="card-body">
+                <p>SentiCloud uses a state-of-the-art BERT-based model (distilbert-base-uncased-finetuned-sst-2-english) to analyze the sentiment of text. The system classifies text into:</p>
+                
+                <ul>
+                    <li>
+                        <span class="badge badge-positive">POSITIVE</span> - Text expressing a positive sentiment
+                    </li>
+                    <li>
+                        <span class="badge badge-negative">NEGATIVE</span> - Text expressing a negative sentiment
+                    </li>
+                    <li>
+                        <span class="badge badge-neutral">NEUTRAL</span> - Text with neutral or mixed sentiment
+                    </li>
+                </ul>
+                
+                <p>This demo illustrates the parallel processing capabilities of SentiCloud, where text inputs are processed by multiple worker pods running in Google Kubernetes Engine (GKE).</p>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-lightbulb"></i> 
+                    <strong>Note:</strong> The system is designed for English text and may not accurately analyze text in other languages.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Set up sample text buttons
+    document.querySelectorAll('.sample-text').forEach(button => {
+        button.addEventListener('click', function() {
+            document.getElementById('text').value = this.innerText.trim();
+        });
+    });
+</script>
+{% endblock %}

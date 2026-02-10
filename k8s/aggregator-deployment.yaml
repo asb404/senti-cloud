@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: results-aggregator
+  labels:
+    app: results-aggregator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: results-aggregator
+  template:
+    metadata:
+      labels:
+        app: results-aggregator
+    spec:
+      serviceAccountName: senticloud-sa
+      containers:
+      - name: results-aggregator
+        image: gcr.io/arboreal-lyceum-455615-u3/results-aggregator:latest
+        env:
+        - name: PROJECT_ID
+          value: "arboreal-lyceum-455615-u3"
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "1Gi"
+          limits:
+            cpu: "1"
+            memory: "2Gi"

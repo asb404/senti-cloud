@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sentiment-worker
+  labels:
+    app: sentiment-worker
+spec:
+  replicas: 5  # Start with 3 replicas, will auto-scale
+  selector:
+    matchLabels:
+      app: sentiment-worker
+  template:
+    metadata:
+      labels:
+        app: sentiment-worker
+    spec:
+      serviceAccountName: senticloud-sa
+      containers:
+      - name: sentiment-worker
+        image: gcr.io/arboreal-lyceum-455615-u3/sentiment-worker:latest
+        env:
+        - name: PROJECT_ID
+          value: "arboreal-lyceum-455615-u3"
+        resources:
+          requests:
+            cpu: "100m" 
+            memory: "256Mi"
+          limits:
+            cpu: "200m"
+            memory: "512Mi"

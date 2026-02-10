@@ -1,0 +1,65 @@
+steps:
+# Build the Docker image for sentiment worker
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', 'gcr.io/arboreal-lyceum-455615-u3/sentiment-worker:latest', '-f', 'Dockerfile.worker', '.']
+
+# Build the Docker image for results aggregator
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', 'gcr.io/arboreal-lyceum-455615-u3/results-aggregator:latest', '-f', 'Dockerfile.aggregator', '.']
+
+# Build the Docker image for dashboard
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', 'gcr.io/arboreal-lyceum-455615-u3/dashboard:latest', '-f', 'Dockerfile.dashboard', '.']
+
+# Push the Docker images to Google Container Registry
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 'gcr.io/arboreal-lyceum-455615-u3/sentiment-worker:latest']
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 'gcr.io/arboreal-lyceum-455615-u3/results-aggregator:latest']
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 'gcr.io/arboreal-lyceum-455615-u3/dashboard:latest']
+
+# Deploy to Kubernetes
+- name: 'gcr.io/cloud-builders/kubectl'
+  args:
+  - 'apply'
+  - '-f'
+  - 'k8s/worker-deployment.yaml'
+  env:
+  - 'CLOUDSDK_COMPUTE_ZONE=us-central1-c'
+  - 'CLOUDSDK_CONTAINER_CLUSTER=senticloud-cluster'
+
+# Deploy aggregator
+- name: 'gcr.io/cloud-builders/kubectl'
+  args:
+  - 'apply'
+  - '-f'
+  - 'k8s/aggregator-deployment.yaml'
+  env:
+  - 'CLOUDSDK_COMPUTE_ZONE=us-central1-c'
+  - 'CLOUDSDK_CONTAINER_CLUSTER=senticloud-cluster'
+
+# Deploy dashboard
+- name: 'gcr.io/cloud-builders/kubectl'
+  args:
+  - 'apply'
+  - '-f'
+  - 'k8s/dashboard-deployment.yaml'
+  env:
+  - 'CLOUDSDK_COMPUTE_ZONE=us-central1-c'
+  - 'CLOUDSDK_CONTAINER_CLUSTER=senticloud-cluster'
+
+# Apply HPA configuration
+- name: 'gcr.io/cloud-builders/kubectl'
+  args:
+  - 'apply'
+  - '-f'
+  - 'k8s/hpa.yaml'
+  env:
+  - 'CLOUDSDK_COMPUTE_ZONE=us-central1-c'
+  - 'CLOUDSDK_CONTAINER_CLUSTER=senticloud-cluster'
+
+images:
+- 'gcr.io/arboreal-lyceum-455615-u3/sentiment-worker:latest'
+- 'gcr.io/arboreal-lyceum-455615-u3/results-aggregator:latest'
+- 'gcr.io/arboreal-lyceum-455615-u3/dashboard:latest'

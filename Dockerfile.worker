@@ -1,0 +1,19 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+# Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY src/sentiment_worker.py .
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+
+# Command to run the worker
+CMD ["python", "sentiment_worker.py", \
+     "--project", "arboreal-lyceum-455615-u3", \
+     "--subscription", "raw-data-sub", \
+     "--results-topic", "processed-results-topic"]

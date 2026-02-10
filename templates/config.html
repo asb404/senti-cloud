@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Configuration</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-gear"></i> SentiCloud Configuration
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="project_id" class="form-label">GCP Project ID <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="project_id" name="project_id" 
+                               value="{{ config.project_id }}" required>
+                        <div class="form-text">The Google Cloud Project ID for your SentiCloud deployment</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="bucket_name" class="form-label">GCS Bucket Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="bucket_name" name="bucket_name" 
+                               value="{{ config.bucket_name }}" required>
+                        <div class="form-text">The Google Cloud Storage bucket for data and results</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="raw_topic_id" class="form-label">Raw Data Topic ID</label>
+                        <input type="text" class="form-control" id="raw_topic_id" name="raw_topic_id" 
+                               value="{{ config.raw_topic_id }}">
+                        <div class="form-text">The Pub/Sub topic for raw data (default: senticloud-raw-topic)</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="results_subscription_id" class="form-label">Results Subscription ID</label>
+                        <input type="text" class="form-control" id="results_subscription_id" name="results_subscription_id" 
+                               value="{{ config.results_subscription_id }}">
+                        <div class="form-text">The Pub/Sub subscription for results (default: results-sub)</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Save Configuration
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i> Connection Instructions
+                </h5>
+            </div>
+            <div class="card-body">
+                <p>Follow these steps to connect the dashboard to your SentiCloud deployment:</p>
+                
+                <ol>
+                    <li>Ensure your Google Cloud project has the following services enabled:</li>
+                    <ul>
+                        <li>Pub/Sub API</li>
+                        <li>Cloud Storage API</li>
+                        <li>Google Kubernetes Engine API</li>
+                    </ul>
+                    
+                    <li>Set up the required infrastructure:</li>
+                    <ul>
+                        <li>Create a Cloud Storage bucket</li>
+                        <li>Create Pub/Sub topics and subscriptions for raw data and results</li>
+                        <li>Deploy worker pods in GKE</li>
+                    </ul>
+                    
+                    <li>Configure the dashboard with your project details</li>
+                    <li>Upload test data or use the quick demo to test the system</li>
+                </ol>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-exclamation-triangle"></i> 
+                    Make sure you have the appropriate service account credentials configured in your environment.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
